@@ -7,12 +7,6 @@ for (const [id, entries] of Object.entries(reviews)) {
     const source = document.createElement('cite');
     if (id === 'victory') {
       source.textContent = entry.author + ' · Google review of Victory Prep Tutors';
-      if (entry.url?.startsWith('https://')) {
-        const link = document.createElement('a');
-        link.href = entry.url;
-        link.textContent = 'Reviewer’s Google profile ↗';
-        source.append(' · ', link);
-      }
     } else {
       source.textContent = [entry.parent, entry.subject, entry.grade].filter(Boolean).join(' · ');
     }
@@ -53,33 +47,55 @@ for (const subject of [...subjects, 'Other']) {
   form.querySelector('fieldset').append(label);
 }
 
-form.addEventListener('submit', async event => {
+function inquiryData() {
+  const data = new FormData(form);
+  data.set('subjects', data.getAll('subjects').join(', '));
+  return data;
+}
+
+document.getElementById('email-draft').addEventListener('click', event => {
+  const data = inquiryData();
+  const lines = [];
+  for (const [key, value] of data) {
+    if (value && !key.startsWith('_')) lines.push(key + ' — ' + value);
+  }
+  event.currentTarget.href = document.querySelector('#join a').href
+    + '?subject=' + encodeURIComponent(data.get('_subject'))
+    + '&body=' + encodeURIComponent(lines.join('\r\n'));
+});
+
+form.addEventListener('submit', event => {
   event.preventDefault();
   const button = form.querySelector('button');
   if (button.disabled) return;
   const status = document.getElementById('status');
-  const data = new FormData(form);
-  data.set('subjects', data.getAll('subjects').join(', '));
-  button.disabled = true;
-  status.textContent = 'Sending your inquiry…';
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 25000);
-  try {
-    const response = await fetch(form.action, {
-      method: 'POST',
-      headers: { Accept: 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.fromEntries(data)),
-      signal: controller.signal
-    });
-    if (!response.ok) throw Error();
-    const result = await response.json();
-    if (result.success !== true && result.success !== 'true') throw Error();
-    form.reset();
-    status.textContent = "You're one step closer to becoming an academic weapon! Thanks for reaching out. I'll be in touch soon.";
-  } catch {
-    status.replaceChildren('I couldn’t confirm your submission. Please retry or email ', document.querySelector('#join a').cloneNode(true));
-  } finally {
-    clearTimeout(timer);
+  const request = new XMLHttpRequest();
+
+  function finish(confirmed) {
     button.disabled = false;
+    button.textContent = 'Let’s nerd out!';
+    if (confirmed) {
+      form.reset();
+      status.textContent = "You're one step closer to becoming an academic weapon! Thanks for reaching out. I'll be in touch soon.";
+    } else {
+      status.replaceChildren('Delivery unconfirmed. Your answers are still here. Try again or use the email link above to send them to ', document.querySelector('#join a').cloneNode(true));
+    }
+  }
+
+  try {
+    request.open('POST', form.action);
+    request.timeout = 10000;
+    request.responseType = 'json';
+    request.setRequestHeader('Accept', 'application/json');
+    request.onload = () => finish(request.status >= 200 && request.status < 300
+      && [true, 'true'].includes(request.response?.success));
+    request.onerror = request.ontimeout = request.onabort = () => finish(false);
+    button.disabled = true;
+    button.textContent = 'Sending…';
+    status.textContent = 'Waiting for confirmation (up to 10 seconds).';
+    // Native form encoding avoids the extra cross-origin JSON preflight.
+    request.send(inquiryData());
+  } catch {
+    finish(false);
   }
 });

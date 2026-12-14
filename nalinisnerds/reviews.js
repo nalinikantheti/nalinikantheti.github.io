@@ -1,7 +1,7 @@
 const reviews = {
   families: [
     {
-      approved: true, parent: "Holly Elliot, Parent", subject: "SAT tutoring",
+      approved: true, parent: "Holly Elliott, Parent", subject: "SAT tutoring",
       quote: "My daughter went to tutoring with Nalini for math to help boost her SAT scores. Nalini was wonderful and my daughter came home less stressed with a better understanding! Her SAT scores went up too! Highly recommend Nalini."
     },
     {
@@ -12,7 +12,6 @@ const reviews = {
   victory: [
     {
       approved: true, author: "Randi Shaw",
-      url: "https://www.google.com/maps/contrib/109621436584414011668/reviews?hl=en-US",
       quote: `I am delighted to recommend Victory Prep Tutors and our tutor, Nelanie! She has had a tremendous impact on my high schooler in a remarkably short period of time.
 
 In just a couple of months, Nelanie has helped my daughter make significant progress in essay writing, writing mechanics, and, perhaps most importantly, developing strategies to organize and express her thoughts on paper. What once felt overwhelming and frustrating for my daughter has become far more approachable and manageable thanks to Nelanie’s guidance, patience, and expertise.
@@ -27,7 +26,6 @@ We are deeply grateful for the dedication, encouragement, and skill that Nelanie
     },
     {
       approved: true, author: "Jill Carter",
-      url: "https://www.google.com/maps/contrib/108041412251248493224/reviews?hl=en-US",
       quote: "Great price\nNelani, our tutor, was pleasant, punctual and put my daughter at ease. She helped her with her difficult subjects and gave her some great tips on her best subjects."
     },
     {
