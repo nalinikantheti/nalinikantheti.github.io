@@ -90,7 +90,7 @@ form.addEventListener('submit', event => {
     button.textContent = 'Sending…';
     status.textContent = 'Waiting for confirmation (up to 10 seconds).';
     // Native form encoding avoids the extra cross-origin JSON preflight.
-    request.send(inquiryData());
+    request.send(buildInquiry(form));
   } catch {
     finish(false);
   }

@@ -76,8 +76,8 @@ document.querySelector('#inquiry-form').addEventListener('submit', async event =
   button.disabled = true; button.textContent = 'Sending…'; status.textContent = '';
   try {
     const response = await fetch(form.action, {
-      method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-      body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      method: 'POST', headers: { 'Accept': 'application/json' },
+      body: buildInquiry(form)
     });
     const result = await response.json();
     if (!response.ok || (result.success !== true && result.success !== 'true')) throw new Error('Submission failed');
