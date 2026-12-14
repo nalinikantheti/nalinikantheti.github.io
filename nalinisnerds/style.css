@@ -112,3 +112,4 @@ blockquote{font-size:clamp(19px,1.65vw,25px);border:2px solid var(--ink);box-sha
 cite{border-top:1px dashed;padding-top:1em;color:var(--red);line-height:1.55}
 .read-more{display:block;background:none;border:0;padding:10px 0;color:var(--red);font:750 1rem 'DM Sans',sans-serif;text-decoration:underline;cursor:pointer}
 @media(max-width:700px){#families{grid-template-columns:1fr}}
+#setting-note{font-size:.92rem;margin:-.65em 0 1.5em}
