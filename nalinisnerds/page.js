@@ -6,15 +6,34 @@ for (const [id, entries] of Object.entries(reviews)) {
     card.textContent = '“' + entry.quote + '”';
     const source = document.createElement('cite');
     if (id === 'victory') {
-      source.textContent = 'Google review of Victory Prep Tutors';
+      source.textContent = entry.author + ' · Google review of Victory Prep Tutors';
       if (entry.url?.startsWith('https://')) {
         const link = document.createElement('a');
         link.href = entry.url;
-        link.textContent = 'Read original ↗';
+        link.textContent = 'Reviewer’s Google profile ↗';
         source.append(' · ', link);
       }
     } else {
       source.textContent = [entry.parent, entry.subject, entry.grade].filter(Boolean).join(' · ');
+    }
+    if (entry.quote.length > 600) {
+      const toggle = document.createElement('button');
+      toggle.type = 'button';
+      toggle.className = 'read-more';
+      const preview = entry.quote.split('\n')[0];
+      const text = document.createElement('span');
+      function show(expanded) {
+        text.textContent = expanded ? '“' + entry.quote + '”' : '“' + preview + '…”';
+        toggle.textContent = expanded ? 'Show less ↑' : 'Read full review ↓';
+        toggle.setAttribute('aria-expanded', String(expanded));
+      }
+      show(false);
+      toggle.onclick = () => {
+        const collapse = toggle.getAttribute('aria-expanded') === 'true';
+        show(!collapse);
+        if (collapse) card.scrollIntoView({ block: 'nearest' });
+      };
+      card.replaceChildren(text, toggle);
     }
     card.append(source);
     section.append(card);
@@ -23,7 +42,7 @@ for (const [id, entries] of Object.entries(reviews)) {
 }
 
 const form = document.querySelector('form');
-const subjects = Array.from(document.querySelectorAll('summary'), el => el.lastChild.textContent.trim());
+const subjects = Array.from(document.querySelectorAll('#topics summary'), el => el.lastChild.textContent.trim());
 for (const subject of [...subjects, 'Other']) {
   const label = document.createElement('label');
   const input = document.createElement('input');
