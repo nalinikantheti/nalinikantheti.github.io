@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -20 500 490" fill="none" stroke="#271916" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<path id="star" d="M0-29Q3-3 23 0Q3 4 0 29Q-4 4-23 0Q-3-4 0-29Z" fill="#fff6dc" stroke-width="4"/>
+<ellipse id="orbit" rx="230" ry="76" stroke="#fff6dc" stroke-width="5"/>
+</defs>
+<g transform="translate(250 225) rotate(-12)">
+<use href="#orbit"/><use href="#orbit" transform="rotate(60)"/><use href="#orbit" transform="rotate(-60)"/>
+<g fill="#ffdf50"><circle cx="-218" cy="-24" r="15"/><circle cx="149" cy="131" r="15"/><circle cx="84" cy="-204" r="15"/></g>
+<circle r="120" cx="5" cy="9" fill="#271916"/><circle r="120" fill="#ffdf50"/>
+<g fill="#fffaec" stroke-width="10"><circle cx="-55" cy="-20" r="48"/><circle cx="55" cy="-20" r="48"/><path d="M-7-20Q0-26 7-20M-103-25l-16-5M103-25l16-5"/></g>
+<g fill="#271916" stroke="none"><ellipse cx="-46" cy="-16" rx="12" ry="23"/><ellipse cx="62" cy="-16" rx="12" ry="23"/></g>
+<path d="M-55 47Q-10 108 55 43M-61 52l13-12M48 37l13 11M-75-82q14-11 28-9M45-91q15-4 29 7"/>
+<path stroke="#e8451b" stroke-width="5" d="M-87 39l8-9m3 15 9-10m134 0 8-9m4 15 8-9"/>
+</g>
+<use href="#star" x="68" y="99"/><use href="#star" x="432" y="332"/><use href="#star" transform="translate(400 53) scale(.6)"/>
+<path stroke="#ffdf50" d="M51 340l-20 12m36 3-16 22m36-11-7 23M433 99l14-18m1 34 24-10"/>
+</svg>
