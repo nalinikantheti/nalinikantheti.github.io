@@ -5,11 +5,7 @@ for (const [id, entries] of Object.entries(reviews)) {
     const card = document.createElement('blockquote');
     card.textContent = '“' + entry.quote + '”';
     const source = document.createElement('cite');
-    if (id === 'victory') {
-      source.textContent = entry.author + ' · Google review of Victory Prep Tutors';
-    } else {
-      source.textContent = [entry.parent, entry.subject, entry.grade].filter(Boolean).join(' · ');
-    }
+    source.textContent = [entry.parent, entry.subject, entry.grade].filter(Boolean).join(' · ');
     if (entry.quote.length > 600) {
       const toggle = document.createElement('button');
       toggle.type = 'button';

@@ -108,7 +108,8 @@ footer{display:grid;gap:12px}
 #families blockquote{background:var(--yellow);color:var(--ink);display:flex;flex-direction:column;justify-content:space-between}
 #families blockquote:last-child{background:var(--peach)}
 blockquote{font-size:clamp(19px,1.65vw,25px);border:2px solid var(--ink);box-shadow:4px 4px var(--ink)}
-#victory blockquote{background:#fffdf5;color:var(--ink);font-size:clamp(18px,1.4vw,22px)}
+#victory{margin:0 5vw 2em;padding:1.3em 1.6em;background:var(--peach);border-left:5px solid var(--red)}
+#victory p{margin:.5em 0 0;max-width:80ch}
 cite{border-top:1px dashed;padding-top:1em;color:var(--red);line-height:1.55}
 .read-more{display:block;background:none;border:0;padding:10px 0;color:var(--red);font:750 1rem 'DM Sans',sans-serif;text-decoration:underline;cursor:pointer}
 @media(max-width:700px){#families{grid-template-columns:1fr}}
