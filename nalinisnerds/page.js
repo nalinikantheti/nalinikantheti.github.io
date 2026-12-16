@@ -60,6 +60,8 @@ document.getElementById('email-draft').addEventListener('click', event => {
     + '&body=' + encodeURIComponent(lines.join('\r\n'));
 });
 
+let previousMessage, requestId;
+if (window.portalOrigin) document.querySelector('.portal-entry').href = window.portalOrigin + '/nalinisnerds/portal/';
 form.addEventListener('submit', event => {
   event.preventDefault();
   const button = form.querySelector('button');
@@ -71,6 +73,7 @@ form.addEventListener('submit', event => {
     button.disabled = false;
     button.textContent = 'Let’s nerd out!';
     if (confirmed) {
+      previousMessage = undefined;
       form.reset();
       status.textContent = "You're one step closer to becoming an academic weapon! Thanks for reaching out. I'll be in touch soon.";
     } else {
@@ -79,7 +82,9 @@ form.addEventListener('submit', event => {
   }
 
   try {
-    request.open('POST', form.action);
+    const payload = buildInquiry(form);
+    const service = window.portalOrigin;
+    request.open('POST', service ? service + '/api/inquiries' : form.action);
     request.timeout = 10000;
     request.responseType = 'json';
     request.setRequestHeader('Accept', 'application/json');
@@ -89,8 +94,15 @@ form.addEventListener('submit', event => {
     button.disabled = true;
     button.textContent = 'Sending…';
     status.textContent = 'Waiting for confirmation (up to 10 seconds).';
-    // Native form encoding avoids the extra cross-origin JSON preflight.
-    request.send(buildInquiry(form));
+    if (service) {
+      const message = payload.get('message');
+      if (message !== previousMessage) requestId = crypto.randomUUID();
+      previousMessage = message;
+      request.setRequestHeader('Content-Type', 'application/json');
+      request.send(JSON.stringify({id: requestId, name: payload.get('name'), email: payload.get('email'), message}));
+    } else {
+      request.send(payload);
+    }
   } catch {
     finish(false);
   }
