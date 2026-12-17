@@ -80,6 +80,6 @@ See SECURITY.md for the data-access model and launch checklist.
 
 ## Connect GitHub Pages
 
-The root render.yaml provisions a paid web service and private PostgreSQL database only when launched in Render. Review provider costs first. Supply ADMIN_EMAIL, a fresh ADMIN_PASSWORD using the provider secret manager, RESEND_API_KEY and verified EMAIL_FROM. Admin login requires the tutor password when configured and a one-time email link. Invited families use email links. Never run demo.js on Render.
+The root render.yaml selects a Free web service with an external Neon database. Follow the [free pilot guide](FREE.md) for Gmail and Resend setup. The verified domain instructions above apply to a dedicated sender. Admin login requires the tutor password when configured and a one-time email link. Invited families use email links. Never run demo.js on Render.
 
 Check /api/state and sign in at /nalinisnerds/portal/ on the assigned service. After verifying the service, put its exact HTTPS origin without a trailing slash in nalinisnerds/portal-config.js on GitHub Pages. Until then the static site keeps FormSubmit and displays an unavailable message. The Node host serves its own same-origin config. Connected inquiries save the full summary and queue a notification to nalinisnerds@gmail.com in one transaction. Check Student Requests and mail delivery status. Delete old intake records according to your retention policy using a protected database session. No enrollment occurs automatically.

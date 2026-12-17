@@ -10,7 +10,7 @@ export function init(url) {
   pool = new pg.Pool({
     connectionString: url,
     max: 6,
-    connectionTimeoutMillis: 6000,
+    connectionTimeoutMillis: 15000,
   });
   return pool;
 }

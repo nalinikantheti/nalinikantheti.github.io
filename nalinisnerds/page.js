@@ -85,7 +85,7 @@ form.addEventListener('submit', event => {
     const payload = buildInquiry(form);
     const service = window.portalOrigin;
     request.open('POST', service ? service + '/api/inquiries' : form.action);
-    request.timeout = 10000;
+    request.timeout = service ? 90000 : 10000;
     request.responseType = 'json';
     request.setRequestHeader('Accept', 'application/json');
     request.onload = () => finish(request.status >= 200 && request.status < 300
@@ -93,7 +93,7 @@ form.addEventListener('submit', event => {
     request.onerror = request.ontimeout = request.onabort = () => finish(false);
     button.disabled = true;
     button.textContent = 'Sending…';
-    status.textContent = 'Waiting for confirmation (up to 10 seconds).';
+    status.textContent = service ? 'Sending your inquiry… This can take up to 90 seconds when the portal is waking up.' : 'Waiting for confirmation (up to 10 seconds).';
     if (service) {
       const message = payload.get('message');
       if (message !== previousMessage) requestId = crypto.randomUUID();

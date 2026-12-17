@@ -41,8 +41,19 @@ Founder, Nalini’s Nerds`,
   feedback: ["New private feedback", "Open the parent feedback inbox."],
   response: ["Nalini replied to your feedback", "Sign in to see the response."],
 };
+function testSender() {
+  return /@resend\.dev/i.test(process.env.EMAIL_FROM || "");
+}
 export function configured() {
-  return Boolean(process.env.RESEND_API_KEY && process.env.EMAIL_FROM);
+  return Boolean(
+    process.env.RESEND_API_KEY &&
+    process.env.EMAIL_FROM &&
+    (!testSender() ||
+      (/^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(
+        process.env.GMAIL_RELAY_URL,
+      ) &&
+        process.env.GMAIL_RELAY_SECRET?.length >= 40)),
+  );
 }
 export const inbox = new Map();
 export const portal = () => process.env.ORIGIN + "/nalinisnerds/portal/";
@@ -172,6 +183,35 @@ export async function deliver(q, m, demo) {
     return "Simulated";
   }
   if (!configured()) throw Error("Email unavailable");
+  // Resend's sandbox may only deliver to its owner. Never send family
+  // mail to that address as a substitute for the intended recipient.
+  if (testSender() && m.kind !== "inquiry") {
+    const payload = JSON.stringify({
+      id: m.id,
+      at: Date.now(),
+      to: m.email,
+      subject: m.subject,
+      text,
+      html,
+    });
+    const signature = createHmac("sha256", process.env.GMAIL_RELAY_SECRET)
+      .update(payload)
+      .digest("base64");
+    const result = await fetch(process.env.GMAIL_RELAY_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ payload, signature }),
+      signal: AbortSignal.timeout(20000),
+    });
+    if (!result.ok || (await result.json()).id !== m.id)
+      throw Error("Gmail delivery unconfirmed");
+    await q(
+      "update mail set provider_id=$2 where id=$1",
+      m.id,
+      "gmail-" + m.id,
+    );
+    return "Accepted";
+  }
   const r = await fetch("https://api.resend.com/emails", {
     method: "POST",
     headers: {
